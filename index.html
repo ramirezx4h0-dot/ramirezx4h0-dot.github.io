@@ -1,0 +1,2771 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construyendo Ciudadanía: Raíces, Valores y Participación en la Sociedad Panameña</title>
+    <style>
+        :root {
+            --blue-50: #f0f9ff;
+            --blue-100: #e0f2fe;
+            --blue-200: #bae6fd;
+            --blue-500: #0ea5e9;
+            --blue-600: #0284c7;
+            --blue-700: #0369a1;
+            --blue-800: #075985;
+            --blue-900: #0c4a6e;
+            --green-50: #f0fdf4;
+            --green-100: #dcfce7;
+            --green-200: #bbf7d0;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+            --green-700: #15803d;
+            --green-800: #166534;
+            --green-900: #14532d;
+            --yellow-400: #facc15;
+            --yellow-500: #eab308;
+            --orange-50: #fff7ed;
+            --orange-100: #ffedd5;
+            --orange-400: #fb923c;
+            --orange-500: #f97316;
+            --red-50: #fef2f2;
+            --red-100: #fee2e2;
+            --red-500: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(to bottom right, var(--blue-50), var(--green-50));
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--blue-700), var(--blue-900));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+        }
+        
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .subtitle {
+                font-size: 2rem;
+            }
+        }
+        
+        .hashtag {
+            background: var(--yellow-400);
+            color: var(--blue-900);
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            display: inline-block;
+            margin-top: 1.5rem;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--blue-800);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        @media (min-width: 768px) {
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        .section-title p {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .divider {
+            width: 6rem;
+            height: 0.25rem;
+            background: linear-gradient(to right, var(--blue-600), var(--green-500));
+            border-radius: 9999px;
+            margin: 0 auto;
+        }
+        
+        .divider-yellow {
+            background: linear-gradient(to right, var(--yellow-400), var(--orange-500));
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(to right, var(--blue-50), var(--blue-100));
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 9999px;
+            background: var(--blue-100);
+            color: var(--blue-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-right: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--blue-800);
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .formative-tools {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .tool-section {
+            border: 1px solid var(--gray-200);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-section.expanded {
+            box-shadow: 0 0 0 1px var(--blue-300), 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem;
+            background: linear-gradient(to right, var(--blue-50), var(--cyan-50));
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .tool-header:hover {
+            background: var(--blue-50);
+        }
+        
+        .tool-header.green {
+            background: linear-gradient(to right, var(--green-50), var(--emerald-50));
+        }
+        
+        .tool-header.green:hover {
+            background: var(--green-50);
+        }
+        
+        .tool-header.orange {
+            background: linear-gradient(to right, var(--orange-50), var(--amber-50));
+        }
+        
+        .tool-header.orange:hover {
+            background: var(--orange-50);
+        }
+        
+        .tool-number {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background: var(--blue-100);
+            color: var(--blue-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-right: 1rem;
+        }
+        
+        .tool-header.green .tool-number {
+            background: var(--green-100);
+            color: var(--green-800);
+        }
+        
+        .tool-header.orange .tool-number {
+            background: var(--orange-100);
+            color: var(--orange-800);
+        }
+        
+        .tool-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--blue-800);
+            margin-bottom: 0.25rem;
+        }
+        
+        .tool-header.green .tool-title {
+            color: var(--green-800);
+        }
+        
+        .tool-header.orange .tool-title {
+            color: var(--orange-800);
+        }
+        
+        .tool-subtitle {
+            font-size: 0.875rem;
+            color: var(--blue-600);
+        }
+        
+        .tool-header.green .tool-subtitle {
+            color: var(--green-600);
+        }
+        
+        .tool-header.orange .tool-subtitle {
+            color: var(--orange-600);
+        }
+        
+        .tool-arrow {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-arrow.rotated {
+            transform: rotate(180deg);
+        }
+        
+        .tool-content {
+            padding: 1.5rem;
+            background: white;
+            border-top: 1px solid var(--gray-200);
+            display: none;
+        }
+        
+        .tool-section.expanded .tool-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tool-description {
+            color: var(--gray-700);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .rubric-table th {
+            background: var(--blue-600);
+            color: white;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .rubric-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.875rem;
+        }
+        
+        .rubric-table tr:nth-child(even) {
+            background: var(--blue-50);
+        }
+        
+        .rubric-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .rubric-criterion {
+            font-weight: 600;
+            color: var(--gray-800);
+            width: 30%;
+        }
+        
+        .level-btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 0.5rem;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .level-btn:hover {
+            background: var(--gray-100);
+            border-color: var(--gray-400);
+        }
+        
+        .level-btn.selected {
+            border-width: 2px;
+            font-weight: 600;
+        }
+        
+        .level-btn.excellent {
+            border-color: var(--green-500);
+            background: var(--green-50);
+            color: var(--green-800);
+        }
+        
+        .level-btn.bueno {
+            border-color: var(--yellow-500);
+            background: var(--yellow-50);
+            color: var(--yellow-800);
+        }
+        
+        .level-btn.regular {
+            border-color: var(--orange-500);
+            background: var(--orange-50);
+            color: var(--orange-800);
+        }
+        
+        .level-btn.necesita-mejorar {
+            border-color: var(--red-500);
+            background: var(--red-50);
+            color: var(--red-800);
+        }
+        
+        .observation-field {
+            margin-bottom: 1.25rem;
+        }
+        
+        .observation-label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        
+        .observation-label::before {
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .observation-input,
+        .observation-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        .observation-input:focus,
+        .observation-textarea:focus {
+            outline: none;
+            border-color: var(--orange-500);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+        }
+        
+        .observation-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--gray-50);
+        }
+        
+        .checklist-item:hover {
+            background: var(--gray-100);
+            border-color: var(--gray-300);
+        }
+        
+        .checklist-item.checked {
+            background: var(--green-50);
+            border-color: var(--green-200);
+        }
+        
+        .checklist-item.checked .checklist-text {
+            text-decoration: line-through;
+            color: var(--green-800);
+        }
+        
+        .checklist-checkbox {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 9999px;
+            background: var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+            transition: all 0.2s ease;
+        }
+        
+        .checklist-item.checked .checklist-checkbox {
+            background: var(--green-500);
+        }
+        
+        .checklist-checkbox::after {
+            content: "✓";
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+            display: none;
+        }
+        
+        .checklist-item.checked .checklist-checkbox::after {
+            display: block;
+        }
+        
+        .checklist-text {
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 0.25rem;
+        }
+        
+        .checklist-category {
+            font-size: 0.8rem;
+            color: var(--blue-600);
+            margin-top: 0.25rem;
+        }
+        
+        .progress-container {
+            background: var(--green-50);
+            border: 1px solid var(--green-200);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            align-items: center;
+        }
+        
+        .progress-header::before {
+            content: "✅";
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .progress-bar {
+            height: 0.75rem;
+            background: var(--gray-200);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--green-400), var(--emerald-600));
+            border-radius: 9999px;
+            transition: width 0.5s ease;
+        }
+        
+        .summary-container {
+            background: var(--blue-50);
+            border: 1px solid var(--blue-200);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+        }
+        
+        .summary-title {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+        
+        .summary-title::before {
+            content: "📊";
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .summary-item {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .summary-item.excellent {
+            background: var(--green-50);
+            border-left: 3px solid var(--green-500);
+        }
+        
+        .summary-item.bueno {
+            background: var(--yellow-50);
+            border-left: 3px solid var(--yellow-400);
+        }
+        
+        .summary-item.regular {
+            background: var(--orange-50);
+            border-left: 3px solid var(--orange-400);
+        }
+        
+        .summary-item.necesita-mejorar {
+            background: var(--red-50);
+            border-left: 3px solid var(--red-500);
+        }
+        
+        .summary-criterion {
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 0.25rem;
+        }
+        
+        .summary-description {
+            font-size: 0.875rem;
+            color: var(--gray-700);
+            font-style: italic;
+            margin-top: 0.25rem;
+        }
+        
+        .summary-level {
+            font-weight: 700;
+            min-width: 80px;
+            text-align: right;
+        }
+        
+        .summary-level.excellent {
+            color: var(--green-700);
+        }
+        
+        .summary-level.bueno {
+            color: var(--yellow-700);
+        }
+        
+        .summary-level.regular {
+            color: var(--orange-700);
+        }
+        
+        .summary-level.necesita-mejorar {
+            color: var(--red-700);
+        }
+        
+        .total-score {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.25rem;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--blue-300);
+            color: var(--blue-700);
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            font-size: 0.95rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-reset {
+            background: var(--blue-100);
+            color: var(--blue-700);
+            margin-top: 1rem;
+        }
+        
+        .btn-reset:hover {
+            background: var(--blue-200);
+        }
+        
+        .btn-reset::before {
+            content: "↺";
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .btn-save {
+            background: var(--orange-500);
+            color: white;
+            padding: 0.875rem 1.75rem;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn-save:hover {
+            background: var(--orange-600);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn-save::before {
+            content: "💾";
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .btn-clear {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            padding: 0.875rem 1.75rem;
+            font-size: 1rem;
+        }
+        
+        .btn-clear:hover {
+            background: var(--gray-200);
+        }
+        
+        .btn-clear::before {
+            content: "✕";
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .summative-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .summative-table th {
+            background: linear-gradient(to right, var(--blue-600), var(--green-600));
+            color: white;
+            text-align: left;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .summative-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            font-weight: 500;
+        }
+        
+        .summative-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .summative-table tr:nth-child(even) {
+            background: white;
+        }
+        
+        .summative-table tr:nth-child(odd) {
+            background: var(--blue-50);
+        }
+        
+        .summative-table td:last-child {
+            color: var(--green-700);
+            font-weight: 700;
+        }
+        
+        .note-box {
+            background: var(--blue-50);
+            border-left: 4px solid var(--blue-500);
+            padding: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .note-box strong {
+            color: var(--blue-800);
+        }
+        
+        .subject-nav {
+            position: sticky;
+            top: 1rem;
+            z-index: 50;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--blue-100);
+        }
+        
+        .subject-nav-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .subject-btn {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            background: var(--blue-50);
+            color: var(--blue-800);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            font-size: 0.9rem;
+        }
+        
+        .subject-btn:hover {
+            background: var(--blue-100);
+            transform: scale(1.05);
+        }
+        
+        .subject-btn.active {
+            background: linear-gradient(to right, var(--blue-600), var(--green-600));
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subject-btn span:first-child {
+            font-size: 1.25rem;
+            margin-right: 0.5rem;
+        }
+        
+        @media (max-width: 640px) {
+            .subject-btn span:last-child {
+                display: none;
+            }
+        }
+        
+        .subject-detail {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--blue-200);
+            animation: slideDown 0.4s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .subject-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .subject-emoji {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+        }
+        
+        .subject-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--blue-800);
+            margin-bottom: 0.5rem;
+        }
+        
+        .subject-activity {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+        
+        .subject-description {
+            color: var(--gray-700);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .subject-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .subject-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .subject-product,
+        .subject-use {
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--blue-200);
+        }
+        
+        .subject-product {
+            background: var(--blue-50);
+        }
+        
+        .subject-use {
+            background: var(--green-50);
+            border-color: var(--green-200);
+        }
+        
+        .subject-product h4,
+        .subject-use h4 {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: var(--blue-800);
+            margin-bottom: 0.75rem;
+            font-size: 1.125rem;
+        }
+        
+        .subject-use h4 {
+            color: var(--green-800);
+        }
+        
+        .subject-product h4::before {
+            content: "📦";
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .subject-use h4::before {
+            content: "🔗";
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .close-btn {
+            background: var(--gray-200);
+            color: var(--gray-700);
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 1.5rem;
+            border: none;
+            align-self: flex-end;
+        }
+        
+        .close-btn:hover {
+            background: var(--gray-300);
+        }
+        
+        .close-btn::before {
+            content: "✕";
+            margin-right: 0.5rem;
+        }
+        
+        .rubric-section {
+            margin-bottom: 3rem;
+        }
+        
+        .rubric-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+        
+        .rubric-card:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .rubric-card.expanded {
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 1px var(--blue-200), 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rubric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(to right, var(--blue-50), var(--green-50));
+            cursor: pointer;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .rubric-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--blue-800);
+        }
+        
+        .rubric-title span:first-child {
+            font-size: 1.75rem;
+            margin-right: 1rem;
+        }
+        
+        .rubric-arrow {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .rubric-card.expanded .rubric-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .rubric-content {
+            padding: 1.5rem;
+            display: none;
+        }
+        
+        .rubric-card.expanded .rubric-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .rubric-subtitle {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+        }
+        
+        .rubric-criteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .rubric-criteria-table th {
+            background: linear-gradient(to right, var(--blue-600), var(--green-600));
+            color: white;
+            text-align: left;
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .rubric-criteria-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            vertical-align: top;
+            font-size: 0.875rem;
+        }
+        
+        .rubric-criteria-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .rubric-criteria-table tr:nth-child(even) {
+            background: white;
+        }
+        
+        .rubric-criteria-table tr:nth-child(odd) {
+            background: var(--blue-50);
+        }
+        
+        .rubric-criteria-table .criterion-col {
+            font-weight: 600;
+            color: var(--gray-800);
+            width: 25%;
+        }
+        
+        .rubric-checkbox {
+            margin-right: 0.5rem;
+            transform: scale(1.2);
+        }
+        
+        .rubric-summary {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+        
+        .rubric-summary-title {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+        
+        .rubric-summary-title::before {
+            content: "📊";
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .rubric-summary-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .rubric-summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .rubric-summary-item {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid;
+        }
+        
+        .rubric-summary-item.excellent {
+            background: var(--green-50);
+            border-color: var(--green-200);
+            color: var(--green-800);
+        }
+        
+        .rubric-summary-item.bueno {
+            background: var(--yellow-50);
+            border-color: var(--yellow-200);
+            color: var(--yellow-800);
+        }
+        
+        .rubric-summary-item.regular {
+            background: var(--orange-50);
+            border-color: var(--orange-200);
+            color: var(--orange-800);
+        }
+        
+        .rubric-summary-item.necesita-mejorar {
+            background: var(--red-50);
+            border-color: var(--red-200);
+            color: var(--red-800);
+        }
+        
+        .rubric-summary-criterion {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .rubric-summary-level {
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+        
+        .rubric-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--gray-300);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--blue-700);
+        }
+        
+        .celebration {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+        
+        .celebration-box {
+            display: inline-block;
+            background: linear-gradient(to right, var(--yellow-400), var(--orange-500));
+            color: var(--blue-900);
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            font-size: 1.125rem;
+        }
+        
+        footer {
+            background: var(--blue-900);
+            color: white;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .footer-subtitle {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+        
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-icon {
+            font-size: 1.75rem;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        .footer-icon:nth-child(2) { animation-delay: 0.1s; }
+        .footer-icon:nth-child(3) { animation-delay: 0.2s; }
+        .footer-icon:nth-child(4) { animation-delay: 0.3s; }
+        .footer-icon:nth-child(5) { animation-delay: 0.4s; }
+        .footer-icon:nth-child(6) { animation-delay: 0.5s; }
+        .footer-icon:nth-child(7) { animation-delay: 0.6s; }
+        .footer-icon:nth-child(8) { animation-delay: 0.7s; }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        
+        .copyright {
+            color: var(--blue-200);
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .card-content {
+                padding: 1.25rem;
+            }
+            
+            .tool-header {
+                padding: 1rem;
+            }
+            
+            .tool-content {
+                padding: 1.25rem;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .subject-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .subject-emoji {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        .subject-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .subject-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .subject-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+        
+        .subject-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .subject-card-header {
+            padding: 1.25rem;
+            background: linear-gradient(to right, var(--blue-50), var(--green-50));
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+        }
+        
+        .subject-card-emoji {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .subject-card-title {
+            font-weight: 700;
+            color: var(--blue-800);
+            font-size: 1.25rem;
+        }
+        
+        .subject-card-content {
+            padding: 1.25rem;
+        }
+        
+        .subject-card-activity {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .subject-card-description {
+            color: var(--gray-700);
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .subject-card-section {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subject-card-product {
+            background: var(--blue-50);
+            border: 1px solid var(--blue-200);
+        }
+        
+        .subject-card-use {
+            background: var(--green-50);
+            border: 1px solid var(--green-200);
+        }
+        
+        .subject-card-section-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+        
+        .subject-card-product .subject-card-section-title {
+            color: var(--blue-800);
+        }
+        
+        .subject-card-use .subject-card-section-title {
+            color: var(--green-800);
+        }
+        
+        .subject-card-section-title::before {
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .subject-card-product .subject-card-section-title::before {
+            content: "📦";
+        }
+        
+        .subject-card-use .subject-card-section-title::before {
+            content: "🔗";
+        }
+        
+        .subject-card-section-content {
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>CONSTRUYENDO CIUDADANÍA</h1>
+            <p class="subtitle">Raíces, Valores y Participación en la Sociedad Panameña</p>
+            <div class="hashtag">#MiPanamáParticipa</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Evaluation Instruments Section -->
+        <section class="evaluation-section">
+            <div class="section-title">
+                <h2>Instrumentos de Evaluación</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="grid-container">
+                <!-- Formative Evaluation -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">F</div>
+                        <div class="card-title">Evaluación Formativa (Proceso)</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="formative-tools">
+                            <!-- Rúbricas de Proceso -->
+                            <div class="tool-section expanded">
+                                <div class="tool-header" onclick="toggleTool(0)">
+                                    <div class="tool-info">
+                                        <div class="tool-number">1</div>
+                                        <div>
+                                            <div class="tool-title">Rúbricas de Proceso</div>
+                                            <div class="tool-subtitle">Evaluación continua del desempeño</div>
+                                        </div>
+                                    </div>
+                                    <div class="tool-arrow rotated">▼</div>
+                                </div>
+                                <div class="tool-content" id="tool-content-0">
+                                    <p class="tool-description">Instrumentos analíticos que describen los niveles de desempeño en diferentes criterios durante el desarrollo de las actividades. Permiten retroalimentación formativa continua.</p>
+                                    
+                                    <div class="rubric-table-container">
+                                        <table class="rubric-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Criterio</th>
+                                                    <th>En Desarrollo (1-2)</th>
+                                                    <th>Satisfactorio (3)</th>
+                                                    <th>Excelente (4)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="rubric-criterion">Participación colaborativa</td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 0, 1)">Participa ocasionalmente sin aportar ideas relevantes</button></td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 0, 3)">Participa regularmente y aporta ideas pertinentes</button></td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 0, 4)">Participa activamente, promueve el diálogo y aporta ideas innovadoras</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="rubric-criterion">Gestión del tiempo</td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 1, 1)">No cumple con los plazos establecidos</button></td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 1, 3)">Cumple parcialmente con los plazos</button></td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 1, 4)">Organiza eficazmente su tiempo y cumple todos los plazos</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="rubric-criterion">Uso de recursos</td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 2, 1)">Utiliza pocos recursos relevantes para la actividad</button></td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 2, 3)">Utiliza recursos adecuados para la actividad</button></td>
+                                                    <td><button class="level-btn" onclick="selectLevel(0, 2, 4)">Selecciona y utiliza creativamente diversos recursos pertinentes</button></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="summary-container">
+                                        <div class="summary-title">Resumen de Evaluación</div>
+                                        <div id="rubric-summary-0">
+                                            <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">Seleccione un nivel para cada criterio para ver el resumen</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn btn-reset" onclick="resetRubric(0)">Resetear Evaluación</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Listas de Cotejo -->
+                            <div class="tool-section">
+                                <div class="tool-header green" onclick="toggleTool(1)">
+                                    <div class="tool-info">
+                                        <div class="tool-number">2</div>
+                                        <div>
+                                            <div class="tool-title">Listas de Cotejo</div>
+                                            <div class="tool-subtitle">Verificación de logros y competencias</div>
+                                        </div>
+                                    </div>
+                                    <div class="tool-arrow">▼</div>
+                                </div>
+                                <div class="tool-content" id="tool-content-1">
+                                    <p class="tool-description">Instrumentos que permiten verificar la presencia o ausencia de elementos o comportamientos específicos durante el proceso de aprendizaje. Son útiles para evaluar aspectos concretos y observables.</p>
+                                    
+                                    <div class="checklist-container">
+                                        <div class="checklist-item checked" onclick="toggleChecklistItem(0)">
+                                            <div class="checklist-checkbox"></div>
+                                            <div>
+                                                <div class="checklist-text">Identifica problemas ambientales en su comunidad</div>
+                                                <div class="checklist-category">Categoría: Análisis crítico</div>
+                                            </div>
+                                        </div>
+                                        <div class="checklist-item" onclick="toggleChecklistItem(1)">
+                                            <div class="checklist-checkbox"></div>
+                                            <div>
+                                                <div class="checklist-text">Propone soluciones viables a los problemas identificados</div>
+                                                <div class="checklist-category">Categoría: Propuesta de acción</div>
+                                            </div>
+                                        </div>
+                                        <div class="checklist-item checked" onclick="toggleChecklistItem(2)">
+                                            <div class="checklist-checkbox"></div>
+                                            <div>
+                                                <div class="checklist-text">Colabora efectivamente con sus compañeros de grupo</div>
+                                                <div class="checklist-category">Categoría: Trabajo colaborativo</div>
+                                            </div>
+                                        </div>
+                                        <div class="checklist-item checked" onclick="toggleChecklistItem(3)">
+                                            <div class="checklist-checkbox"></div>
+                                            <div>
+                                                <div class="checklist-text">Utiliza correctamente herramientas digitales para la investigación</div>
+                                                <div class="checklist-category">Categoría: Uso de TIC</div>
+                                            </div>
+                                        </div>
+                                        <div class="checklist-item" onclick="toggleChecklistItem(4)">
+                                            <div class="checklist-checkbox"></div>
+                                            <div>
+                                                <div class="checklist-text">Presenta sus ideas de manera clara y respetuosa</div>
+                                                <div class="checklist-category">Categoría: Calidad comunicativa</div>
+                                            </div>
+                                        </div>
+                                        <div class="checklist-item checked" onclick="toggleChecklistItem(5)">
+                                            <div class="checklist-checkbox"></div>
+                                            <div>
+                                                <div class="checklist-text">Incorpora fundamentos éticos en sus propuestas</div>
+                                                <div class="checklist-category">Categoría: Fundamentación ética</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="progress-container">
+                                        <div class="progress-header">
+                                            <span>Progreso de la Evaluación</span>
+                                            <span id="progress-count">3 de 6</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="progress-fill" style="width: 50%"></div>
+                                        </div>
+                                        <div class="tool-description" style="margin-top: 0.5rem;">
+                                            <span id="progress-message">Completa todos los criterios para finalizar la evaluación</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn btn-reset" onclick="resetChecklist()">Resetear Lista</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Guías de Observación -->
+                            <div class="tool-section">
+                                <div class="tool-header orange" onclick="toggleTool(2)">
+                                    <div class="tool-info">
+                                        <div class="tool-number">3</div>
+                                        <div>
+                                            <div class="tool-title">Guías de Observación</div>
+                                            <div class="tool-subtitle">Registro cualitativo del desempeño</div>
+                                        </div>
+                                    </div>
+                                    <div class="tool-arrow">▼</div>
+                                </div>
+                                <div class="tool-content" id="tool-content-2">
+                                    <p class="tool-description">Herramientas estructuradas que permiten registrar evidencias cualitativas del desempeño de los estudiantes durante las actividades. Incluyen aspectos como participación, colaboración, creatividad y resolución de problemas.</p>
+                                    
+                                    <div class="observation-form">
+                                        <div class="observation-field">
+                                            <label class="observation-label" for="observation-date">📅 Fecha de observación:</label>
+                                            <input type="text" id="observation-date" class="observation-input" value="15 de febrero de 2026">
+                                        </div>
+                                        
+                                        <div class="observation-field">
+                                            <label class="observation-label" for="observation-students">👥 Estudiante(s) observado(s):</label>
+                                            <input type="text" id="observation-students" class="observation-input" value="Grupo 3: María, Juan, Ana, Carlos">
+                                        </div>
+                                        
+                                        <div class="observation-field">
+                                            <label class="observation-label" for="observation-activity">🎯 Actividad observada:</label>
+                                            <input type="text" id="observation-activity" class="observation-input" value="Elaboración del tríptico digital sobre la creación">
+                                        </div>
+                                        
+                                        <div class="observation-field">
+                                            <label class="observation-label" for="observation-evidences">🔍 Evidencias observadas:</label>
+                                            <textarea id="observation-evidences" class="observation-textarea">• María lideró la organización del contenido del tríptico.
+• Juan investigó las citas bíblicas y las explicó al grupo.
+• Ana diseñó el tríptico en Canva con creatividad y atención al detalle.
+• Carlos tuvo dificultades para conectarse, pero colaboró asíncronamente.</textarea>
+                                        </div>
+                                        
+                                        <div class="observation-field">
+                                            <label class="observation-label" for="observation-strengths">💡 Fortalezas identificadas:</label>
+                                            <textarea id="observation-strengths" class="observation-textarea">Liderazgo, creatividad, investigación bíblica</textarea>
+                                        </div>
+                                        
+                                        <div class="observation-field">
+                                            <label class="observation-label" for="observation-areas">📈 Áreas de mejora:</label>
+                                            <textarea id="observation-areas" class="observation-textarea">Participación sincrónica, distribución equitativa de tareas</textarea>
+                                        </div>
+                                        
+                                        <div class="observation-field">
+                                            <label class="observation-label" for="observation-recommendations">📝 Recomendaciones:</label>
+                                            <textarea id="observation-recommendations" class="observation-textarea">Apoyar a Carlos con estrategias para mejorar su participación sincrónica. Reconocer el liderazgo de María y la creatividad de Ana en el próximo foro de clase.</textarea>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="btn-container">
+                                        <button class="btn btn-clear" onclick="resetObservation()">Limpiar Formulario</button>
+                                        <button class="btn btn-save" onclick="saveObservation()">Guardar Observación</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Summative Evaluation -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: var(--green-100); color: var(--green-800);">S</div>
+                        <div class="card-title" style="color: var(--green-800);">Evaluación Sumativa (Producto)</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="tool-description" style="margin-bottom: 1.5rem;">
+                            Rúbrica integral del portafolio final <strong>"Campaña #MiPanamáParticipa"</strong>
+                        </p>
+                        
+                        <table class="summative-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Porcentaje</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Integración interdisciplinaria</td>
+                                    <td>30%</td>
+                                </tr>
+                                <tr>
+                                    <td>Calidad comunicativa</td>
+                                    <td>25%</td>
+                                </tr>
+                                <tr>
+                                    <td>Uso de TIC</td>
+                                    <td>20%</td>
+                                </tr>
+                                <tr>
+                                    <td>Propuesta de acción</td>
+                                    <td>15%</td>
+                                </tr>
+                                <tr>
+                                    <td>Trabajo colaborativo</td>
+                                    <td>10%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Además de la rúbrica integral, se aplicarán rúbricas específicas por producto intermedio.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Subjects Section -->
+        <section class="subjects-section">
+            <div class="section-title">
+                <h2>Asignaturas y Actividades</h2>
+                <p>Productos Intermedios y su Uso en el Producto Final</p>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="subject-container">
+                <!-- Religion -->
+                <div class="subject-card">
+                    <div class="subject-card-header">
+                        <div class="subject-card-emoji">📘</div>
+                        <div class="subject-card-title">Religión</div>
+                    </div>
+                    <div class="subject-card-content">
+                        <div class="subject-card-activity">Elaboración de un Tríptico Digital: "La Creación, un Regalo para Cuidar"</div>
+                        <p class="subject-card-description">Los estudiantes crearán un tríptico digital (usando Canva o similar) que fundamente éticamente la responsabilidad ciudadana. Incluirá: 1) Reflexión sobre el ser humano como cuidador de la creación, 2) Citas bíblicas sobre la mayordomía, 3) Aplicación al caso del Canal de Panamá como ejemplo de gestión de un "regalo" natural y territorial.</p>
+                        
+                        <div class="subject-card-section subject-card-product">
+                            <div class="subject-card-section-title">Producto:</div>
+                            <div class="subject-card-section-content">Tríptico digital en formato PDF o imagen.</div>
+                        </div>
+                        
+                        <div class="subject-card-section subject-card-use">
+                            <div class="subject-card-section-title">Uso en el Producto Final:</div>
+                            <div class="subject-card-section-content">El tríptico se incluirá en el portafolio digital de la campaña como el fundamento ético-espiritual de la propuesta. Sus mensajes se integrarán en el guion del microdocumental y en los lemas de la infografía.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ciencias Naturales -->
+                <div class="subject-card">
+                    <div class="subject-card-header">
+                        <div class="subject-card-emoji">🔬</div>
+                        <div class="subject-card-title">Ciencias Naturales</div>
+                    </div>
+                    <div class="subject-card-content">
+                        <div class="subject-card-activity">Cartel Científico: "Ecosistemas de la Cuenca: Diagnóstico Ciudadano"</div>
+                        <p class="subject-card-description">Tras investigar los ecosistemas acuáticos y terrestres de la Cuenca del Canal, los estudiantes elaborarán un cartel científico (físico y/o digital) que: 1) Identifique un ecosistema clave, 2) Ilustre sus componentes, 3) Señale de manera gráfica el impacto de la actividad humana (ej: contaminación, fragmentación, especies invasoras).</p>
+                        
+                        <div class="subject-card-section subject-card-product">
+                            <div class="subject-card-section-title">Producto:</div>
+                            <div class="subject-card-section-content">Cartel científico ilustrado y anotado.</div>
+                        </div>
+                        
+                        <div class="subject-card-section subject-card-use">
+                            <div class="subject-card-section-title">Uso en el Producto Final:</div>
+                            <div class="subject-card-section-content">El cartel servirá como evidencia técnica para la campaña. Sus hallazgos y gráficos serán fuente para la infografía digital y proveerán datos concretos para el artículo de opinión en Español.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Geografía -->
+                <div class="subject-card">
+                    <div class="subject-card-header">
+                        <div class="subject-card-emoji">🌍</div>
+                        <div class="subject-card-title">Geografía</div>
+                    </div>
+                    <div class="subject-card-content">
+                        <div class="subject-card-activity">Mapa Conceptual y Físico: "La Huella Territorial del Canal"</div>
+                        <p class="subject-card-description">Partiendo del estudio de la Geografía como ciencia, los estudiantes dibujarán un mapa físico de la ruta del Canal y su zona de influencia. Luego, crearán un mapa conceptual digital (usando herramientas como MindMeister o Coggle) que relacione conceptos geográficos (espacio, territorio, vías de comunicación) con conceptos cívicos (soberanía, bien común, desarrollo).</p>
+                        
+                        <div class="subject-card-section subject-card-product">
+                            <div class="subject-card-section-title">Producto:</div>
+                            <div class="subject-card-section-content">Mapa físico grupal y mapa conceptual digital.</div>
+                        </div>
+                        
+                        <div class="subject-card-section subject-card-use">
+                            <div class="subject-card-section-title">Uso en el Producto Final:</div>
+                            <div class="subject-card-section-content">El mapa físico será la base para crear la capa base en Google My Maps. El mapa conceptual será clave para estructurar el argumento central del ensayo gráfico o artículo de opinión, mostrando la relación intrínseca entre espacio y ciudadanía.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cívica -->
+                <div class="subject-card">
+                    <div class="subject-card-header">
+                        <div class="subject-card-emoji">🏛</div>
+                        <div class="subject-card-title">Cívica</div>
+                    </div>
+                    <div class="subject-card-content">
+                        <div class="subject-card-activity">Foro-Debate y Propuesta: "Hacia un Código Cívico-Ambiental"</div>
+                        <p class="subject-card-description">Con base en el estudio del origen del civismo, los estudiantes organizarán un foro-debate simulado. Posteriormente, en grupos, redactarán una propuesta de "Código Cívico-Ambiental para la Escuela", que extrapole los principios de responsabilidad ciudadana estudiados (de Roma y la Revolución Francesa) a acciones concretas de sostenibilidad en su entorno inmediato.</p>
+                        
+                        <div class="subject-card-section subject-card-product">
+                            <div class="subject-card-section-title">Producto:</div>
+                            <div class="subject-card-section-content">Acta del debate y documento de propuesta del código.</div>
+                        </div>
+                        
+                        <div class="subject-card-section subject-card-use">
+                            <div class="subject-card-section-title">Uso en el Producto Final:</div>
+                            <div class="subject-card-section-content">El código propuesto se convertirá en el núcleo de la propuesta de acción concreta del portafolio. Los argumentos del debate nutrirán el pódcast o microdocumental.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inglés -->
+                <div class="subject-card">
+                    <div class="subject-card-header">
+                        <div class="subject-card-emoji">🏴</div>
+                        <div class="subject-card-title">Inglés</div>
+                    </div>
+                    <div class="subject-card-content">
+                        <div class="subject-card-activity">Guion para un "Short Video Clip" en Inglés</div>
+                        <p class="subject-card-description">Los estudiantes crearán el guion (script) en inglés para un clip de video corto (30-60 segundos) dirigido a una audiencia internacional. El guion presentará, de manera simple y clara, la importancia del Canal y un llamado a la corresponsabilidad ambiental global.</p>
+                        
+                        <div class="subject-card-section subject-card-product">
+                            <div class="subject-card-section-title">Producto:</div>
+                            <div class="subject-card-section-content">Guion (script) en inglés.</div>
+                        </div>
+                        
+                        <div class="subject-card-section subject-card-use">
+                            <div class="subject-card-section-title">Uso en el Producto Final:</div>
+                            <div class="subject-card-section-content">Este guion será grabado y editado para crear el clip en inglés que formará parte de la campaña digital, cumpliendo con el componente bilingüe del portafolio.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Expresión Artística -->
+                <div class="subject-card">
+                    <div class="subject-card-header">
+                        <div class="subject-card-emoji">🎨</div>
+                        <div class="subject-card-title">Expresión Artística</div>
+                    </div>
+                    <div class="subject-card-content">
+                        <div class="subject-card-activity">Maqueta o Instalación: "El Canal en Nuestras Manos"</div>
+                        <p class="subject-card-description">Usando material reciclado, los estudiantes crearán una maqueta o instalación artística que represente la dualidad del Canal: su grandeza ingeniera y su vulnerabilidad ecológica. La obra debe comunicar un mensaje sobre la responsabilidad colectiva.</p>
+                        
+                        <div class="subject-card-section subject-card-product">
+                            <div class="subject-card-section-title">Producto:</div>
+                            <div class="subject-card-section-content">Obra artística colectiva con material reciclado.</div>
+                        </div>
+                        
+                        <div class="subject-card-section subject-card-use">
+                            <div class="subject-card-section-title">Uso en el Producto Final:</div>
+                            <div class="subject-card-section-content">La obra será el elemento central y visualmente impactante de la "Feria de la Ciudadanía Activa" (Fase 4). También se fotografiará y filmará para integrarse en el microdocumental y en el sitio web de la campaña.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Español -->
+                <div class="subject-card">
+                    <div class="subject-card-header">
+                        <div class="subject-card-emoji">✍️</div>
+                        <div class="subject-card-title">Español</div>
+                    </div>
+                    <div class="subject-card-content">
+                        <div class="subject-card-activity">Análisis y Comentario de Textos: "Discursos sobre el Canal"</div>
+                        <p class="subject-card-description">Los estudiantes analizarán y comentarán por escrito dos tipos de textos: 1) Un texto histórico (ej: fragmento del Tratado Hay-Bunau Varilla o un discurso sobre la reversión), y 2) Un texto de opinión actual sobre la gestión del Canal. Deberán comparar las perspectivas y extraer argumentos.</p>
+                        
+                        <div class="subject-card-section subject-card-product">
+                            <div class="subject-card-section-title">Producto:</div>
+                            <div class="subject-card-section-content">Comentario crítico comparativo.</div>
+                        </div>
+                        
+                        <div class="subject-card-section subject-card-use">
+                            <div class="subject-card-section-title">Uso en el Producto Final:</div>
+                            <div class="subject-card-section-content">Este análisis será el borrador inicial para el artículo de opinión o ensayo gráfico que debe producirse en Español para el portafolio final, asegurando profundidad y fundamentación.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Historia -->
+                <div class="subject-card">
+                    <div class="subject-card-header">
+                        <div class="subject-card-emoji">🕰</div>
+                        <div class="subject-card-title">Historia</div>
+                    </div>
+                    <div class="subject-card-content">
+                        <div class="subject-card-activity">Línea de Tiempo Interactiva: "Ciudadanía y Canal: Una Historia Entrelazada"</div>
+                        <p class="subject-card-description">Los estudiantes crearán una línea de tiempo que no solo muestre hitos de la construcción del Canal, sino que los relacione con hitos de la lucha cívica y la conciencia ambiental en Panamá (ej: 1964, 1977, 1999, debates sobre expansión).</p>
+                        
+                        <div class="subject-card-section subject-card-product">
+                            <div class="subject-card-section-title">Producto:</div>
+                            <div class="subject-card-section-content">Línea de tiempo digital interactiva (con TimelineJS o Genially).</div>
+                        </div>
+                        
+                        <div class="subject-card-section subject-card-use">
+                            <div class="subject-card-section-title">Uso en el Producto Final:</div>
+                            <div class="subject-card-section-content">Esta línea de tiempo será embebida en el sitio web/blog de la campaña y servirá como introducción histórica en el microdocumental, contextualizando el llamado a la acción en un proceso histórico de larga duración.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Specific Rubrics Section -->
+        <section class="rubric-section">
+            <div class="section-title">
+                <h2>Rúbricas Específicas por Producto Intermedio</h2>
+                <p>Seleccione los criterios aplicables para cada asignatura</p>
+                <div class="divider divider-yellow"></div>
+            </div>
+            
+            <div id="rubrics-container">
+                <!-- Religion Rubric -->
+                <div class="rubric-card expanded">
+                    <div class="rubric-header" onclick="toggleRubric(0)">
+                        <div class="rubric-title"><span>📘</span>Religión</div>
+                        <div class="rubric-arrow">▼</div>
+                    </div>
+                    <div class="rubric-content">
+                        <div class="rubric-subtitle">Rúbrica de Evaluación: Elaboración de un Tríptico Digital: "La Creación, un Regalo para Cuidar"</div>
+                        
+                        <table class="rubric-criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Necesita Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criterion-col">Fundamentación ética y bíblica</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 0, 0)"> Reflexión profunda con citas bíblicas relevantes y bien explicadas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 0, 1)"> Reflexión adecuada con citas bíblicas pertinentes</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 0, 2)"> Reflexión básica con pocas citas bíblicas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 0, 3)"> Falta de fundamentación ética o bíblica</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Aplicación al contexto panameño</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 1, 0)"> Conexión clara y profunda con el Canal como regalo natural</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 1, 1)"> Conexión adecuada con el contexto del Canal</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 1, 2)"> Conexión superficial con el contexto panameño</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 1, 3)"> Sin conexión con el contexto panameño</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Diseño y presentación</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 2, 0)"> Diseño atractivo, organizado y profesional</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 2, 1)"> Diseño claro y organizado</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 2, 2)"> Diseño básico con algunos errores</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(0, 2, 3)"> Diseño desorganizado o incompleto</label></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Esta rúbrica se aplicará específicamente al producto intermedio de Religión y contribuirá a la evaluación integral del portafolio final.
+                        </div>
+                        
+                        <button class="btn btn-reset" style="margin-top: 1rem;" onclick="resetSubjectRubric(0)">↺ Resetear Selecciones</button>
+                        
+                        <div class="rubric-summary">
+                            <div class="rubric-summary-title">Resumen de Evaluación:</div>
+                            <div id="rubric-summary-container-0">
+                                <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Science Rubric -->
+                <div class="rubric-card">
+                    <div class="rubric-header" onclick="toggleRubric(1)">
+                        <div class="rubric-title"><span>🔬</span>Ciencias Naturales</div>
+                        <div class="rubric-arrow">▼</div>
+                    </div>
+                    <div class="rubric-content">
+                        <div class="rubric-subtitle">Rúbrica de Evaluación: Cartel Científico: "Ecosistemas de la Cuenca: Diagnóstico Ciudadano"</div>
+                        
+                        <table class="rubric-criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Necesita Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criterion-col">Identificación de ecosistemas</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 0, 0)"> Identifica correctamente múltiples ecosistemas con precisión científica</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 0, 1)"> Identifica correctamente los ecosistemas principales</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 0, 2)"> Identificación parcial de ecosistemas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 0, 3)"> Identificación incorrecta o ausente de ecosistemas</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Análisis de impacto humano</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 1, 0)"> Análisis detallado con evidencia científica y soluciones propuestas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 1, 1)"> Análisis adecuado del impacto humano</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 1, 2)"> Análisis superficial del impacto</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 1, 3)"> Sin análisis del impacto humano</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Representación visual</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 2, 0)"> Ilustraciones claras, precisas y visualmente impactantes</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 2, 1)"> Ilustraciones claras y adecuadas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 2, 2)"> Ilustraciones básicas con errores menores</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(1, 2, 3)"> Ilustraciones confusas o incompletas</label></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Esta rúbrica se aplicará específicamente al producto intermedio de Ciencias Naturales y contribuirá a la evaluación integral del portafolio final.
+                        </div>
+                        
+                        <button class="btn btn-reset" style="margin-top: 1rem;" onclick="resetSubjectRubric(1)">↺ Resetear Selecciones</button>
+                        
+                        <div class="rubric-summary">
+                            <div class="rubric-summary-title">Resumen de Evaluación:</div>
+                            <div id="rubric-summary-container-1">
+                                <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Geography Rubric -->
+                <div class="rubric-card">
+                    <div class="rubric-header" onclick="toggleRubric(2)">
+                        <div class="rubric-title"><span>🌍</span>Geografía</div>
+                        <div class="rubric-arrow">▼</div>
+                    </div>
+                    <div class="rubric-content">
+                        <div class="rubric-subtitle">Rúbrica de Evaluación: Mapa Conceptual y Físico: "La Huella Territorial del Canal"</div>
+                        
+                        <table class="rubric-criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Necesita Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criterion-col">Precisión cartográfica</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 0, 0)"> Mapa físico detallado y preciso con elementos geográficos completos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 0, 1)"> Mapa físico correcto con elementos principales</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 0, 2)"> Mapa con errores menores en la representación</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 0, 3)"> Mapa con errores significativos o incompleto</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Relación conceptos geográficos-cívicos</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 1, 0)"> Conexiones profundas y originales entre conceptos geográficos y cívicos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 1, 1)"> Conexiones claras entre los conceptos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 1, 2)"> Conexiones básicas entre conceptos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 1, 3)"> Sin conexión entre conceptos geográficos y cívicos</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Uso de herramientas digitales</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 2, 0)"> Mapa conceptual digital completo, interactivo y bien estructurado</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 2, 1)"> Mapa conceptual digital adecuado y funcional</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 2, 2)"> Mapa conceptual básico con limitaciones técnicas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(2, 2, 3)"> Mapa conceptual incompleto o con errores técnicos</label></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Esta rúbrica se aplicará específicamente al producto intermedio de Geografía y contribuirá a la evaluación integral del portafolio final.
+                        </div>
+                        
+                        <button class="btn btn-reset" style="margin-top: 1rem;" onclick="resetSubjectRubric(2)">↺ Resetear Selecciones</button>
+                        
+                        <div class="rubric-summary">
+                            <div class="rubric-summary-title">Resumen de Evaluación:</div>
+                            <div id="rubric-summary-container-2">
+                                <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cívica Rubric -->
+                <div class="rubric-card">
+                    <div class="rubric-header" onclick="toggleRubric(3)">
+                        <div class="rubric-title"><span>🏛</span>Cívica</div>
+                        <div class="rubric-arrow">▼</div>
+                    </div>
+                    <div class="rubric-content">
+                        <div class="rubric-subtitle">Rúbrica de Evaluación: Foro-Debate y Propuesta: "Hacia un Código Cívico-Ambiental"</div>
+                        
+                        <table class="rubric-criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Necesita Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criterion-col">Calidad del debate</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 0, 0)"> Argumentos sólidos, respeto a las ideas y participación equitativa</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 0, 1)"> Argumentos adecuados y participación activa</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 0, 2)"> Participación limitada o argumentos débiles</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 0, 3)"> Falta de participación o argumentos inconsistentes</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Propuesta de código cívico</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 1, 0)"> Propuesta innovadora, viable y bien fundamentada</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 1, 1)"> Propuesta clara y aplicable a la realidad escolar</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 1, 2)"> Propuesta básica con limitaciones prácticas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 1, 3)"> Propuesta incompleta o inviable</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Conexión histórica</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 2, 0)"> Relación clara y profunda con los orígenes históricos del civismo</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 2, 1)"> Relación adecuada con los conceptos históricos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 2, 2)"> Mención superficial de conceptos históricos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(3, 2, 3)"> Sin conexión con los orígenes históricos del civismo</label></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Esta rúbrica se aplicará específicamente al producto intermedio de Cívica y contribuirá a la evaluación integral del portafolio final.
+                        </div>
+                        
+                        <button class="btn btn-reset" style="margin-top: 1rem;" onclick="resetSubjectRubric(3)">↺ Resetear Selecciones</button>
+                        
+                        <div class="rubric-summary">
+                            <div class="rubric-summary-title">Resumen de Evaluación:</div>
+                            <div id="rubric-summary-container-3">
+                                <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inglés Rubric -->
+                <div class="rubric-card">
+                    <div class="rubric-header" onclick="toggleRubric(4)">
+                        <div class="rubric-title"><span>🏴</span>Inglés</div>
+                        <div class="rubric-arrow">▼</div>
+                    </div>
+                    <div class="rubric-content">
+                        <div class="rubric-subtitle">Rúbrica de Evaluación: Guion para un "Short Video Clip" en Inglés</div>
+                        
+                        <table class="rubric-criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Necesita Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criterion-col">Precisión lingüística</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 0, 0)"> Gramática, vocabulario y pronunciación impecables</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 0, 1)"> Pocos errores menores que no afectan la comprensión</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 0, 2)"> Errores frecuentes que dificultan la comprensión</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 0, 3)"> Múltiples errores que impiden la comprensión</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Claridad del mensaje</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 1, 0)"> Mensaje claro, conciso y persuasivo para audiencia internacional</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 1, 1)"> Mensaje comprensible con buen enfoque</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 1, 2)"> Mensaje confuso o con enfoque débil</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 1, 3)"> Mensaje incomprensible o sin propósito claro</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Creatividad y engagement</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 2, 0)"> Guión creativo que capta la atención y motiva a la acción</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 2, 1)"> Guión interesante con elementos atractivos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 2, 2)"> Guión básico sin elementos destacados</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(4, 2, 3)"> Guión aburrido o sin elementos de engagement</label></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Esta rúbrica se aplicará específicamente al producto intermedio de Inglés y contribuirá a la evaluación integral del portafolio final.
+                        </div>
+                        
+                        <button class="btn btn-reset" style="margin-top: 1rem;" onclick="resetSubjectRubric(4)">↺ Resetear Selecciones</button>
+                        
+                        <div class="rubric-summary">
+                            <div class="rubric-summary-title">Resumen de Evaluación:</div>
+                            <div id="rubric-summary-container-4">
+                                <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Expresión Artística Rubric -->
+                <div class="rubric-card">
+                    <div class="rubric-header" onclick="toggleRubric(5)">
+                        <div class="rubric-title"><span>🎨</span>Expresión Artística</div>
+                        <div class="rubric-arrow">▼</div>
+                    </div>
+                    <div class="rubric-content">
+                        <div class="rubric-subtitle">Rúbrica de Evaluación: Maqueta o Instalación: "El Canal en Nuestras Manos"</div>
+                        
+                        <table class="rubric-criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Necesita Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criterion-col">Originalidad y creatividad</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 0, 0)"> Obra altamente original que comunica un mensaje poderoso</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 0, 1)"> Obra creativa con un mensaje claro</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 0, 2)"> Obra con elementos creativos limitados</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 0, 3)"> Obra sin originalidad o mensaje confuso</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Uso de materiales reciclados</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 1, 0)"> Uso innovador y significativo de materiales reciclados</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 1, 1)"> Uso adecuado de materiales reciclados</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 1, 2)"> Uso limitado de materiales reciclados</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 1, 3)"> Pocos o ningún material reciclado utilizado</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Representación simbólica</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 2, 0)"> Representación equilibrada de la grandeza y vulnerabilidad del Canal</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 2, 1)"> Representación clara de ambos aspectos del Canal</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 2, 2)"> Representación desequilibrada de los aspectos del Canal</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(5, 2, 3)"> Sin representación de la dualidad del Canal</label></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Esta rúbrica se aplicará específicamente al producto intermedio de Expresión Artística y contribuirá a la evaluación integral del portafolio final.
+                        </div>
+                        
+                        <button class="btn btn-reset" style="margin-top: 1rem;" onclick="resetSubjectRubric(5)">↺ Resetear Selecciones</button>
+                        
+                        <div class="rubric-summary">
+                            <div class="rubric-summary-title">Resumen de Evaluación:</div>
+                            <div id="rubric-summary-container-5">
+                                <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Español Rubric -->
+                <div class="rubric-card">
+                    <div class="rubric-header" onclick="toggleRubric(6)">
+                        <div class="rubric-title"><span>✍️</span>Español</div>
+                        <div class="rubric-arrow">▼</div>
+                    </div>
+                    <div class="rubric-content">
+                        <div class="rubric-subtitle">Rúbrica de Evaluación: Análisis y Comentario de Textos: "Discursos sobre el Canal"</div>
+                        
+                        <table class="rubric-criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Necesita Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criterion-col">Análisis crítico</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 0, 0)"> Análisis profundo con comparación matizada de perspectivas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 0, 1)"> Análisis adecuado con comparación de perspectivas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 0, 2)"> Análisis superficial sin comparación profunda</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 0, 3)"> Sin análisis crítico o comparación</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Fundamentación argumentativa</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 1, 0)"> Argumentos sólidos respaldados con evidencia textual</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 1, 1)"> Argumentos claros con algún respaldo textual</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 1, 2)"> Argumentos débiles o con poco respaldo</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 1, 3)"> Argumentos sin fundamentación</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Estructura y coherencia</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 2, 0)"> Estructura impecable con transiciones fluidas y conclusión contundente</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 2, 1)"> Estructura clara y coherente</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 2, 2)"> Estructura básica con algunas inconsistencias</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(6, 2, 3)"> Estructura confusa o incoherente</label></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Esta rúbrica se aplicará específicamente al producto intermedio de Español y contribuirá a la evaluación integral del portafolio final.
+                        </div>
+                        
+                        <button class="btn btn-reset" style="margin-top: 1rem;" onclick="resetSubjectRubric(6)">↺ Resetear Selecciones</button>
+                        
+                        <div class="rubric-summary">
+                            <div class="rubric-summary-title">Resumen de Evaluación:</div>
+                            <div id="rubric-summary-container-6">
+                                <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Historia Rubric -->
+                <div class="rubric-card">
+                    <div class="rubric-header" onclick="toggleRubric(7)">
+                        <div class="rubric-title"><span>🕰</span>Historia</div>
+                        <div class="rubric-arrow">▼</div>
+                    </div>
+                    <div class="rubric-content">
+                        <div class="rubric-subtitle">Rúbrica de Evaluación: Línea de Tiempo Interactiva: "Ciudadanía y Canal: Una Historia Entrelazada"</div>
+                        
+                        <table class="rubric-criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio de Evaluación</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Necesita Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criterion-col">Precisión histórica</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 0, 0)"> Línea de tiempo con fechas y eventos históricos completamente precisos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 0, 1)"> Línea de tiempo con eventos históricos mayormente precisos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 0, 2)"> Algunos errores en fechas o eventos históricos</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 0, 3)"> Múltiples errores históricos o información incorrecta</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Relación historia-ciudadanía</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 1, 0)"> Conexiones profundas y originales entre hitos históricos y ciudadanía</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 1, 1)"> Conexiones claras entre historia y ciudadanía</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 1, 2)"> Conexiones básicas entre historia y ciudadanía</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 1, 3)"> Sin conexión entre historia y ciudadanía</label></td>
+                                </tr>
+                                <tr>
+                                    <td class="criterion-col">Interactividad y diseño</td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 2, 0)"> Línea de tiempo altamente interactiva, visualmente atractiva y funcional</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 2, 1)"> Línea de tiempo interactiva y visualmente adecuada</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 2, 2)"> Línea de tiempo básica con limitaciones técnicas</label></td>
+                                    <td><label><input type="checkbox" class="rubric-checkbox" onclick="updateRubricSummary(7, 2, 3)"> Línea de tiempo estática o con errores técnicos</label></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="note-box">
+                            <strong>Nota:</strong> Esta rúbrica se aplicará específicamente al producto intermedio de Historia y contribuirá a la evaluación integral del portafolio final.
+                        </div>
+                        
+                        <button class="btn btn-reset" style="margin-top: 1rem;" onclick="resetSubjectRubric(7)">↺ Resetear Selecciones</button>
+                        
+                        <div class="rubric-summary">
+                            <div class="rubric-summary-title">Resumen de Evaluación:</div>
+                            <div id="rubric-summary-container-7">
+                                <p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="celebration">
+                <div class="celebration-box">¡Cada rúbrica específica contribuye al éxito del portafolio final!</div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p class="footer-title">Proyecto Educativo Interdisciplinario</p>
+        <p class="footer-subtitle">"CONSTRUYENDO CIUDADANÍA: RAÍCES, VALORES Y PARTICIPACIÓN EN LA SOCIEDAD PANAMEÑA"</p>
+        
+        <div class="footer-icons">
+            <div class="footer-icon">📘</div>
+            <div class="footer-icon">🔬</div>
+            <div class="footer-icon">🌍</div>
+            <div class="footer-icon">🏛</div>
+            <div class="footer-icon">🏴</div>
+            <div class="footer-icon">🎨</div>
+            <div class="footer-icon">✍️</div>
+            <div class="footer-icon">🕰</div>
+        </div>
+        
+        <p class="copyright">© 2026 Ministerio de Educación de Panamá - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Formative tools functionality
+            window.toggleTool = function(index) {
+                const toolSections = document.querySelectorAll('.tool-section');
+                const toolContent = document.getElementById(`tool-content-${index}`);
+                const toolArrow = toolSections[index].querySelector('.tool-arrow');
+                
+                // Toggle the current tool
+                toolSections[index].classList.toggle('expanded');
+                toolArrow.classList.toggle('rotated');
+                
+                // Close other tools if opening this one
+                if (toolSections[index].classList.contains('expanded')) {
+                    toolSections.forEach((section, i) => {
+                        if (i !== index && section.classList.contains('expanded')) {
+                            section.classList.remove('expanded');
+                            section.querySelector('.tool-arrow').classList.remove('rotated');
+                        }
+                    });
+                }
+            };
+            
+            // Process Rubric functionality
+            let processRubricSelections = [
+                { level: null, description: "" },
+                { level: null, description: "" },
+                { level: null, description: "" }
+            ];
+            
+            window.selectLevel = function(toolIndex, criterionIndex, level) {
+                // Toggle selection
+                if (processRubricSelections[criterionIndex].level === level) {
+                    processRubricSelections[criterionIndex].level = null;
+                } else {
+                    processRubricSelections[criterionIndex].level = level;
+                }
+                
+                // Update UI
+                document.querySelectorAll(`#tool-content-${toolIndex} .level-btn`).forEach((btn, i) => {
+                    const btnCriterionIndex = Math.floor(i / 3);
+                    const btnLevel = [1, 3, 4][i % 3];
+                    
+                    btn.classList.remove('selected', 'excellent', 'bueno', 'regular', 'necesita-mejorar');
+                    
+                    if (processRubricSelections[btnCriterionIndex].level === btnLevel) {
+                        btn.classList.add('selected');
+                        if (btnLevel === 4) btn.classList.add('excellent');
+                        else if (btnLevel === 3) btn.classList.add('bueno');
+                        else if (btnLevel === 2 || btnLevel === 1) btn.classList.add('regular');
+                        if (btnLevel === 1) btn.classList.add('necesita-mejorar');
+                    }
+                });
+                
+                // Update summary
+                updateRubricSummaryDisplay(toolIndex);
+            };
+            
+            window.updateRubricSummaryDisplay = function(toolIndex) {
+                const summaryContainer = document.getElementById(`rubric-summary-${toolIndex}`);
+                const selectedCount = processRubricSelections.filter(item => item.level !== null).length;
+                
+                if (selectedCount === 0) {
+                    summaryContainer.innerHTML = `<p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">Seleccione un nivel para cada criterio para ver el resumen</p>`;
+                    return;
+                }
+                
+                let summaryHTML = '';
+                let totalScore = 0;
+                
+                processRubricSelections.forEach((item, index) => {
+                    if (item.level !== null) {
+                        let levelName, levelClass, points;
+                        
+                        if (item.level === 4) {
+                            levelName = "Excelente";
+                            levelClass = "excellent";
+                            points = 4;
+                        } else if (item.level === 3) {
+                            levelName = "Bueno";
+                            levelClass = "bueno";
+                            points = 3;
+                        } else if (item.level === 2) {
+                            levelName = "Regular";
+                            levelClass = "regular";
+                            points = 2;
+                        } else {
+                            levelName = "Necesita Mejorar";
+                            levelClass = "necesita-mejorar";
+                            points = 1;
+                        }
+                        
+                        totalScore += points;
+                        
+                        const criterionNames = ["Participación colaborativa", "Gestión del tiempo", "Uso de recursos"];
+                        
+                        summaryHTML += `
+                            <div class="summary-item ${levelClass}">
+                                <div>
+                                    <div class="summary-criterion">${criterionNames[index]}</div>
+                                    ${item.description ? `<div class="summary-description">"${item.description}"</div>` : ''}
+                                </div>
+                                <div class="summary-level ${levelClass}">${levelName}<br><span style="font-size: 0.875rem; opacity: 0.8;">(${points} pts)</span></div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                summaryHTML += `
+                    <div class="total-score">
+                        <span>Puntuación Total:</span>
+                        <span>${totalScore}/${processRubricSelections.length * 4}</span>
+                    </div>
+                `;
+                
+                summaryContainer.innerHTML = summaryHTML;
+            };
+            
+            window.resetRubric = function(toolIndex) {
+                processRubricSelections = [
+                    { level: null, description: "" },
+                    { level: null, description: "" },
+                    { level: null, description: "" }
+                ];
+                
+                // Reset UI buttons
+                document.querySelectorAll(`#tool-content-${toolIndex} .level-btn`).forEach(btn => {
+                    btn.classList.remove('selected', 'excellent', 'bueno', 'regular', 'necesita-mejorar');
+                });
+                
+                // Reset summary
+                document.getElementById(`rubric-summary-${toolIndex}`).innerHTML = 
+                    `<p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">Seleccione un nivel para cada criterio para ver el resumen</p>`;
+            };
+            
+            // Checklist functionality
+            let checklistItems = [
+                { id: 0, checked: true },
+                { id: 1, checked: false },
+                { id: 2, checked: true },
+                { id: 3, checked: true },
+                { id: 4, checked: false },
+                { id: 5, checked: true }
+            ];
+            
+            window.toggleChecklistItem = function(index) {
+                checklistItems[index].checked = !checklistItems[index].checked;
+                
+                // Update UI
+                const items = document.querySelectorAll('.checklist-item');
+                items[index].classList.toggle('checked');
+                
+                // Update progress
+                updateChecklistProgress();
+            };
+            
+            function updateChecklistProgress() {
+                const checkedCount = checklistItems.filter(item => item.checked).length;
+                const totalCount = checklistItems.length;
+                const progressPercentage = (checkedCount / totalCount) * 100;
+                
+                document.getElementById('progress-fill').style.width = `${progressPercentage}%`;
+                document.getElementById('progress-count').textContent = `${checkedCount} de ${totalCount}`;
+                
+                const progressMessage = document.getElementById('progress-message');
+                if (checkedCount === totalCount) {
+                    progressMessage.textContent = "¡Todos los criterios verificados!";
+                    progressMessage.style.color = "var(--green-700)";
+                    progressMessage.style.fontWeight = "600";
+                } else {
+                    progressMessage.textContent = "Completa todos los criterios para finalizar la evaluación";
+                    progressMessage.style.color = "";
+                    progressMessage.style.fontWeight = "";
+                }
+            }
+            
+            window.resetChecklist = function() {
+                checklistItems = checklistItems.map(item => ({ ...item, checked: false }));
+                
+                // Update UI
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    item.classList.remove('checked');
+                });
+                
+                // Update progress
+                updateChecklistProgress();
+            };
+            
+            // Observation guide functionality
+            window.resetObservation = function() {
+                document.getElementById('observation-date').value = '';
+                document.getElementById('observation-students').value = '';
+                document.getElementById('observation-activity').value = '';
+                document.getElementById('observation-evidences').value = '';
+                document.getElementById('observation-strengths').value = '';
+                document.getElementById('observation-areas').value = '';
+                document.getElementById('observation-recommendations').value = '';
+            };
+            
+            window.saveObservation = function() {
+                alert('¡Guía de observación guardada exitosamente!');
+            };
+            
+            // Subject rubrics functionality
+            let subjectRubrics = [
+                // Religion
+                [
+                    [false, false, false, false], // Criterion 0: Fundamentación ética y bíblica
+                    [false, false, false, false], // Criterion 1: Aplicación al contexto panameño
+                    [false, false, false, false]  // Criterion 2: Diseño y presentación
+                ],
+                // Science
+                [
+                    [false, false, false, false], // Criterion 0: Identificación de ecosistemas
+                    [false, false, false, false], // Criterion 1: Análisis de impacto humano
+                    [false, false, false, false]  // Criterion 2: Representación visual
+                ],
+                // Geography
+                [
+                    [false, false, false, false], // Criterion 0: Precisión cartográfica
+                    [false, false, false, false], // Criterion 1: Relación conceptos geográficos-cívicos
+                    [false, false, false, false]  // Criterion 2: Uso de herramientas digitales
+                ],
+                // Cívica
+                [
+                    [false, false, false, false], // Criterion 0: Calidad del debate
+                    [false, false, false, false], // Criterion 1: Propuesta de código cívico
+                    [false, false, false, false]  // Criterion 2: Conexión histórica
+                ],
+                // Inglés
+                [
+                    [false, false, false, false], // Criterion 0: Precisión lingüística
+                    [false, false, false, false], // Criterion 1: Claridad del mensaje
+                    [false, false, false, false]  // Criterion 2: Creatividad y engagement
+                ],
+                // Expresión Artística
+                [
+                    [false, false, false, false], // Criterion 0: Originalidad y creatividad
+                    [false, false, false, false], // Criterion 1: Uso de materiales reciclados
+                    [false, false, false, false]  // Criterion 2: Representación simbólica
+                ],
+                // Español
+                [
+                    [false, false, false, false], // Criterion 0: Análisis crítico
+                    [false, false, false, false], // Criterion 1: Fundamentación argumentativa
+                    [false, false, false, false]  // Criterion 2: Estructura y coherencia
+                ],
+                // Historia
+                [
+                    [false, false, false, false], // Criterion 0: Precisión histórica
+                    [false, false, false, false], // Criterion 1: Relación historia-ciudadanía
+                    [false, false, false, false]  // Criterion 2: Interactividad y diseño
+                ]
+            ];
+            
+            window.toggleRubric = function(index) {
+                const rubricCards = document.querySelectorAll('.rubric-card');
+                const rubricArrow = rubricCards[index].querySelector('.rubric-arrow');
+                
+                // Toggle the current rubric
+                rubricCards[index].classList.toggle('expanded');
+                rubricArrow.classList.toggle('rotated');
+                
+                // Close other rubrics if opening this one
+                if (rubricCards[index].classList.contains('expanded')) {
+                    rubricCards.forEach((card, i) => {
+                        if (i !== index && card.classList.contains('expanded')) {
+                            card.classList.remove('expanded');
+                            card.querySelector('.rubric-arrow').classList.remove('rotated');
+                        }
+                    });
+                }
+            };
+            
+            window.updateRubricSummary = function(subjectIndex, criterionIndex, levelIndex) {
+                // Uncheck other levels for this criterion
+                for (let i = 0; i < 4; i++) {
+                    subjectRubrics[subjectIndex][criterionIndex][i] = (i === levelIndex);
+                }
+                
+                // Update UI checkboxes
+                const checkboxes = document.querySelectorAll(`#rubrics-container .rubric-card:nth-child(${subjectIndex+1}) .rubric-checkbox`);
+                checkboxes.forEach((checkbox, i) => {
+                    const cbCriterionIndex = Math.floor(i / 4);
+                    const cbLevelIndex = i % 4;
+                    checkbox.checked = subjectRubrics[subjectIndex][cbCriterionIndex][cbLevelIndex];
+                });
+                
+                // Update summary
+                updateSubjectRubricSummary(subjectIndex);
+            };
+            
+            function updateSubjectRubricSummary(subjectIndex) {
+                const summaryContainer = document.getElementById(`rubric-summary-container-${subjectIndex}`);
+                const selectedCount = subjectRubrics[subjectIndex].flat().filter(Boolean).length;
+                
+                if (selectedCount === 0) {
+                    summaryContainer.innerHTML = `<p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>`;
+                    return;
+                }
+                
+                let summaryHTML = `<div class="rubric-summary-grid">`;
+                let totalScore = 0;
+                
+                subjectRubrics[subjectIndex].forEach((criterion, criterionIndex) => {
+                    const levelIndex = criterion.findIndex(val => val);
+                    if (levelIndex !== -1) {
+                        const levelNames = ["Excelente", "Bueno", "Regular", "Necesita Mejorar"];
+                        const levelPoints = [4, 3, 2, 1];
+                        const levelClasses = ["excellent", "bueno", "regular", "necesita-mejorar"];
+                        
+                        totalScore += levelPoints[levelIndex];
+                        
+                        const criterionNames = [
+                            ["Fundamentación ética y bíblica", "Aplicación al contexto panameño", "Diseño y presentación"],
+                            ["Identificación de ecosistemas", "Análisis de impacto humano", "Representación visual"],
+                            ["Precisión cartográfica", "Relación conceptos geográficos-cívicos", "Uso de herramientas digitales"],
+                            ["Calidad del debate", "Propuesta de código cívico", "Conexión histórica"],
+                            ["Precisión lingüística", "Claridad del mensaje", "Creatividad y engagement"],
+                            ["Originalidad y creatividad", "Uso de materiales reciclados", "Representación simbólica"],
+                            ["Análisis crítico", "Fundamentación argumentativa", "Estructura y coherencia"],
+                            ["Precisión histórica", "Relación historia-ciudadanía", "Interactividad y diseño"]
+                        ];
+                        
+                        summaryHTML += `
+                            <div class="rubric-summary-item ${levelClasses[levelIndex]}">
+                                <div class="rubric-summary-criterion">${criterionNames[subjectIndex][criterionIndex]}:</div>
+                                <div class="rubric-summary-level">${levelNames[levelIndex]} (${levelPoints[levelIndex]} pts)</div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                summaryHTML += `</div>`;
+                
+                if (selectedCount > 0) {
+                    summaryHTML += `
+                        <div class="rubric-total">
+                            <span>Puntuación Total:</span>
+                            <span>${totalScore}/${subjectRubrics[subjectIndex].length * 4}</span>
+                        </div>
+                    `;
+                }
+                
+                summaryContainer.innerHTML = summaryHTML;
+            }
+            
+            window.resetSubjectRubric = function(subjectIndex) {
+                // Reset data
+                for (let i = 0; i < subjectRubrics[subjectIndex].length; i++) {
+                    for (let j = 0; j < 4; j++) {
+                        subjectRubrics[subjectIndex][i][j] = false;
+                    }
+                }
+                
+                // Reset UI checkboxes
+                const checkboxes = document.querySelectorAll(`#rubrics-container .rubric-card:nth-child(${subjectIndex+1}) .rubric-checkbox`);
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                
+                // Reset summary
+                document.getElementById(`rubric-summary-container-${subjectIndex}`).innerHTML = 
+                    `<p class="tool-description" style="margin-bottom: 0; margin-top: 0.5rem;">No se han seleccionado criterios aún. Seleccione un nivel para cada criterio.</p>`;
+            };
+            
+            // Initialize the first tool as expanded
+            document.querySelector('.tool-section').classList.add('expanded');
+            document.querySelector('.tool-arrow').classList.add('rotated');
+            
+            // Initialize checklist progress
+            updateChecklistProgress();
+        });
+    </script>
+</body>
+</html>
+
